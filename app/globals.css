@@ -92,3 +92,60 @@ footer{padding-bottom:40px;font-size:14px;color:var(--mute)}
 @media(max-width:820px){.clients{grid-template-columns:1fr}}
 .client-logo img.dark-on-light{filter:brightness(0)}
 .client .chips{margin:6px 0 10px}
+
+/* ---------- responsive ---------- */
+img{max-width:100%}
+.top{gap:16px}
+.top nav{flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:820px){
+  body{font-size:16px}
+  main,.top,footer{padding-left:20px;padding-right:20px}
+  .marquee{margin-left:-20px;margin-right:-20px}
+  .hero{padding:40px 0 44px}
+  .tools{padding:24px 0 50px}
+  .work{padding-bottom:40px}
+  .job{padding:30px 0}
+  .job-body h3{font-size:28px}
+  .showcase,.site-card{max-width:none}
+  .freelance{padding:40px 0 50px}
+  .piece{padding:28px 0}
+  .earlier{padding-bottom:50px}
+  .contact{padding:50px 0 60px}
+}
+@media(max-width:600px){
+  .top{padding-top:18px}
+  .top nav{gap:6px 16px;font-size:14px}
+  h1{font-size:clamp(46px,15vw,64px)}
+  .groups{grid-template-columns:1fr}
+  .stats{gap:14px 24px;flex-wrap:wrap}
+  .stats strong{font-size:34px}
+  .intro{font-size:17px}
+  .note{font-size:17px}
+  .social .btn{flex:1 1 auto;justify-content:center;text-align:center}
+  .site-card .bar em{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .site-card .bar b{white-space:nowrap}
+  .client{padding:20px}
+  .client-logo img{max-width:100%}
+  .slide{flex-basis:150px}.slide img{height:220px}
+  .arrows button{width:40px;height:40px}
+  .lb-close{top:8px;right:12px}
+  .lb-scroll{max-width:94vw;max-height:80vh}
+  .lb-cap{bottom:8px}
+}
+@media(max-width:380px){
+  main,.top,footer{padding-left:16px;padding-right:16px}
+  .marquee{margin-left:-16px;margin-right:-16px}
+  .top nav{gap:6px 12px;font-size:13px}
+  .tile{padding:12px 16px}
+}
+@media(hover:none){
+  .mini:hover,.client:hover,.site-card:hover,.slide:hover{transform:none;box-shadow:none}
+}
+
+/* evita que o carrossel estique a coluna do grid e crie scroll horizontal */
+.job-body,.job-side,.piece-text,.showcase,.hero>*,.groups>*{min-width:0}
+@media(max-width:820px){
+  .hero,.job,.earlier-grid,.piece.has-img,.clients{grid-template-columns:minmax(0,1fr)}
+  .groups{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){.groups{grid-template-columns:minmax(0,1fr)}}
