@@ -1,4 +1,5 @@
 const isCI = process.env.GITHUB_ACTIONS === "true";
+const basePath = isCI ? "/portfolio" : "";
 
 /** @type {import("next").NextConfig} */
 module.exports = {
@@ -6,5 +7,6 @@ module.exports = {
   output: "export",
   trailingSlash: true,
   images: { unoptimized: true },
-  basePath: isCI ? "/portfolio" : "",
+  basePath,
+  env: { NEXT_PUBLIC_BASE_PATH: basePath },
 };

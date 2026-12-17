@@ -1,5 +1,6 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { asset } from "@/lib/asset";
 
 export type Shot = { src: string; title: string; lang: string };
 
@@ -55,7 +56,7 @@ export default function EmailShowcase({ shots }: { shots: Shot[] }) {
         {shots.map((s, i) => (
           <button key={s.src} className="slide" onClick={() => setOpen(i)} aria-label={`Open ${s.title}`}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={s.src} alt={s.title} loading="lazy" />
+            <img src={asset(s.src)} alt={s.title} loading="lazy" />
             <span className="cap"><b>{s.title}</b><i>{s.lang}</i></span>
           </button>
         ))}
@@ -70,7 +71,7 @@ export default function EmailShowcase({ shots }: { shots: Shot[] }) {
           <button className="lb-nav prev" aria-label="Previous" disabled={open === 0} onClick={(e) => { e.stopPropagation(); setOpen(open - 1); }}>←</button>
           <div className="lb-scroll" onClick={(e) => e.stopPropagation()}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={shots[open].src} alt={shots[open].title} />
+            <img src={asset(shots[open].src)} alt={shots[open].title} />
           </div>
           <button className="lb-nav next" aria-label="Next" disabled={open === shots.length - 1} onClick={(e) => { e.stopPropagation(); setOpen(open + 1); }}>→</button>
           <p className="lb-cap">{shots[open].title} · {open + 1}/{shots.length}</p>

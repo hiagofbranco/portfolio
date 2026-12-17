@@ -1,12 +1,13 @@
 import Reveal from "@/components/Reveal";
 import EmailShowcase from "@/components/EmailShowcase";
 import Spotlight from "@/components/Spotlight";
+import { asset } from "@/lib/asset";
 import { profile, platforms, ai, stack, design, crmJobs, earlier, type Tool, type Job } from "./data";
 
 const ToolChip = ({ t }: { t: Tool }) => (
   <span className="chip">
     {/* eslint-disable-next-line @next/next/no-img-element */}
-    <img src={t.src} alt="" width={16} height={16} />
+    <img src={asset(t.src)} alt="" width={16} height={16} />
     {t.name}
   </span>
 );
@@ -14,7 +15,7 @@ const ToolChip = ({ t }: { t: Tool }) => (
 const ToolTile = ({ t }: { t: Tool }) => (
   <div className="tile">
     {/* eslint-disable-next-line @next/next/no-img-element */}
-    <img src={t.src} alt="" />
+    <img src={asset(t.src)} alt="" />
     <span>{t.name}</span>
   </div>
 );
@@ -38,7 +39,7 @@ function JobCard({ job, index }: { job: Job; index: number }) {
             <a className="site-card" href={job.site.url} target="_blank" rel="noopener noreferrer">
               <span className="bar"><i /><i /><i /><em>{job.site.label}</em><b>Visit site ↗</b></span>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={job.site.img} alt={`${job.company} website`} loading="lazy" />
+              <img src={asset(job.site.img)} alt={`${job.company} website`} loading="lazy" />
             </a>
           )}
           {job.gallery && <EmailShowcase shots={job.gallery} />}
@@ -76,7 +77,7 @@ export default function Home() {
             <div className="social">
               <a className="btn primary" href={profile.links.linkedin} target="_blank" rel="noopener noreferrer">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/logos/linkedin.svg" alt="" width={16} height={16} /> LinkedIn
+                <img src={asset("/logos/linkedin.svg")} alt="" width={16} height={16} /> LinkedIn
               </a>
               <a className="btn" href={profile.links.email}>Email me</a>
             </div>
