@@ -67,7 +67,6 @@ export default function Home() {
       <main>
         <section className="hero">
           <Reveal>
-            <p className="eyebrow">{profile.role} · {profile.location}</p>
             <h1>{profile.name}</h1>
             <p className="tagline">{profile.tagline}</p>
           </Reveal>
