@@ -137,3 +137,55 @@ export const earlier = [
   { company: "Mobly · Imigrantes Bebidas", tags: ["B2C"], role: "Front-End Developer", period: "2019–2020", text: "Landing pages, hotsites, coded newsletters and internal tools." },
   { company: "Starter Digital · Freelance", tags: ["B2B", "B2C"], role: "Web Developer", period: "2011–2018", text: "Websites, e-commerce stores and PHP/MySQL systems for varied clients." },
 ];
+
+export const freelance = {
+  name: "Zeom",
+  role: "Freelance · Design, product and CRM",
+  intro:
+    "Zeom is a global financial product with a dollar account, an international card and access to global investments. I worked on it as a freelancer, from the visual foundation to the tools and the communication strategy.",
+  tags: ["B2C", "Design system", "Email tooling", "CRM strategy"],
+  pieces: [
+    {
+      title: "Design system",
+      text: "Created the Zeom design system: the visual language, components and email blocks that every other deliverable is built on.",
+    },
+    {
+      title: "Email editor, powered by AI",
+      text: "A drag-and-drop email editor with a block library (headers, menus, heroes and more), desktop and mobile preview, light and dark modes, drafts, ready-made templates and export. AI helps write and adapt content, and the output follows email best practices for every major provider.",
+      url: "https://hiagofbranco.github.io/zeom/editor-emails.html",
+      label: "hiagofbranco.github.io/zeom/editor-emails",
+      img: "/work/zeom-editor.webp",
+    },
+    {
+      title: "CRM journey, version 1",
+      text: "The full communication strategy: a modernized journey covering KYC with a coupon, first deposit, card and multi-account recaptures, investment, value, ongoing, inactivity and churn. Every step has its copy and a finished email, all laid out as an interactive flowchart.",
+      url: "https://hiagofbranco.github.io/zeom/regua-v1.html",
+      label: "hiagofbranco.github.io/zeom/regua-v1",
+      img: "/work/zeom-regua.webp",
+    },
+  ],
+};
+
+export const otherClients = [
+  {
+    name: "Axis Privacy",
+    kind: "Freelance · Website",
+    tags: ["B2B", "AI & privacy governance"],
+    logo: "/work/axis-logo.png",
+    url: "https://axisprivacy.ai/",
+    label: "axisprivacy.ai",
+    text: "A Brazilian company that runs AI and privacy governance as an ongoing operation, combining legal and technical expertise with its own platform. I built its website.",
+    tools: [platforms[3]],
+  },
+  {
+    name: "NR7 Agency",
+    kind: "Website + CRM support",
+    tags: ["B2B", "Communication"],
+    logo: "/work/nr7-logo.png",
+    whiteLogo: true,
+    url: "https://nr7.ag/",
+    label: "nr7.ag",
+    text: "A São Paulo full-cycle agency for PR, strategic communication, marketing, brand and growth. I built its website and support the team on CRM, creating communications and the work around them.",
+    tools: [platforms[3], platforms[0], platforms[1]],
+  },
+];

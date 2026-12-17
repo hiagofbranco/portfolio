@@ -2,7 +2,7 @@ import Reveal from "@/components/Reveal";
 import EmailShowcase from "@/components/EmailShowcase";
 import Spotlight from "@/components/Spotlight";
 import { asset } from "@/lib/asset";
-import { profile, platforms, ai, stack, design, crmJobs, earlier, type Tool, type Job } from "./data";
+import { profile, platforms, ai, stack, design, crmJobs, earlier, freelance, otherClients, type Tool, type Job } from "./data";
 
 const ToolChip = ({ t }: { t: Tool }) => (
   <span className="chip">
@@ -60,6 +60,7 @@ export default function Home() {
         <nav>
           <a href="#tools">Tools</a>
           <a href="#work">Work</a>
+          <a href="#freelance">Freelance</a>
           <a href="#contact">Contact</a>
         </nav>
       </header>
@@ -108,6 +109,51 @@ export default function Home() {
             <p className="lede">Most of my career has been spent inside CRM platforms. These are the roles where it was the job.</p>
           </Reveal>
           <div className="jobs">{crmJobs.map((j, i) => <JobCard key={j.company} job={j} index={i} />)}</div>
+        </section>
+
+        <section id="freelance" className="freelance">
+          <Reveal>
+            <p className="eyebrow">Freelance</p>
+            <div className="title big"><h2>{freelance.name}</h2>{freelance.tags.map((t) => <span key={t} className="tag">{t}</span>)}</div>
+            <p className="lede">{freelance.intro}</p>
+          </Reveal>
+          <div className="pieces">
+            {freelance.pieces.map((p, i) => (
+              <Reveal key={p.title} delay={i * 60}>
+                <div className={`piece ${p.img ? "has-img" : ""}`}>
+                  <div className="piece-text">
+                    <h3>{p.title}</h3>
+                    <p>{p.text}</p>
+                    {p.url && <a className="btn" href={p.url} target="_blank" rel="noopener noreferrer">Open {p.title.includes("editor") ? "the editor" : "the journey"} ↗</a>}
+                  </div>
+                  {p.url && p.img && (
+                    <a className="site-card" href={p.url} target="_blank" rel="noopener noreferrer">
+                      <span className="bar"><i /><i /><i /><em>{p.label}</em><b>Open ↗</b></span>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={asset(p.img)} alt={p.title} loading="lazy" />
+                    </a>
+                  )}
+                </div>
+              </Reveal>
+            ))}
+          </div>
+          <div className="clients">
+            {otherClients.map((c, i) => (
+              <Reveal key={c.name} delay={i * 60}>
+                <a className="client" href={c.url} target="_blank" rel="noopener noreferrer">
+                  <div className="client-logo">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={asset(c.logo)} alt={`${c.name} logo`} loading="lazy" className={"whiteLogo" in c ? "dark-on-light" : ""} />
+                  </div>
+                  <span className="period">{c.kind}</span>
+                  <div className="title"><h3>{c.name}</h3>{c.tags.map((t) => <span key={t} className="tag">{t}</span>)}</div>
+                  <p>{c.text}</p>
+                  <div className="chips">{c.tools.map((t) => <ToolChip key={t.name} t={t} />)}</div>
+                  <span className="visit">{c.label} ↗</span>
+                </a>
+              </Reveal>
+            ))}
+          </div>
         </section>
 
         <section className="earlier">
